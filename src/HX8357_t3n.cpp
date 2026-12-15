@@ -4661,3 +4661,29 @@ void HX8357_t3n::waitTransmitComplete(uint32_t mcr) {
     waitTransmitComplete();
 }
 #endif
+
+
+/**
+ * @brief Get the leading (#pixels between lines of text) for the chosen font
+ * @return Number of pixels between text lines
+ *
+ * There are 3 font systems in use:  the ILI9341, the GFX and the original 5X7
+ * bit mapped font.  Apparently any of them can be scaled by an integer size.
+ *
+ */
+uint8_t HX8357_t3n::getLeading() {
+    // Calculate leading for ILI9341 font system
+    if (font) {
+        return (int16_t)textsize_y * font->line_space;
+    }
+
+    // Calculate leading for GFX font system
+    if (gfxFont) {
+        return (int16_t)textsize_y * gfxFont->yAdvance;
+    }
+
+    // We appear to be using the standard (original) bit mapped 5X7 font
+    return (int16_t)textsize_y * 8;
+} //getLeading()
+
+

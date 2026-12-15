@@ -374,6 +374,7 @@ class HX8357_t3n : public Print
 	uint8_t getTextSizeX();
 	uint8_t getTextSizeY();
 	uint8_t getTextSize();
+	uint8_t getLeading();
 	void setTextWrap(boolean w);
 	boolean getTextWrap();
 
